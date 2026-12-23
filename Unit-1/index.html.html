@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nikhil Chandrakar - Personal Profile</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 32px 16px;
+      font-family: "Inter", "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(135deg, #c3eaef 0%, #e7f4f8 50%, #f4ecf7 100%);
+      color: #334155;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 680px;
+      background-color: #ffffff;
+      border-radius: 22px;
+      padding: 46px 50px;
+      box-shadow: 0 22px 50px rgba(30, 41, 59, 0.09);
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #24243e;
+      margin-bottom: 20px;
+      letter-spacing: -0.02em;
+    }
+
+    p {
+      font-size: 0.98rem;
+      line-height: 1.75;
+      color: #374151;
+      margin-bottom: 26px;
+    }
+
+    u {
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 3px;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #24243e;
+      margin-top: 10px;
+      margin-bottom: 16px;
+      letter-spacing: -0.01em;
+    }
+
+    ol {
+      margin-left: 22px;
+      margin-bottom: 28px;
+    }
+
+    ol li {
+      font-size: 0.98rem;
+      line-height: 1.8;
+      color: #374151;
+      margin-bottom: 8px;
+      padding-left: 4px;
+    }
+
+    .leadership {
+      font-style: italic;
+      color: #374151;
+      margin-bottom: 18px;
+    }
+
+    .motto {
+      margin-bottom: 0;
+      color: #24243e;
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        padding: 32px 24px;
+      }
+
+      h1 {
+        font-size: 1.65rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Practical 1: Basic Personal Profile Webpage -->
+  <main class="card" id="profileCard">
+    <h1>Mehul Goyal</h1>
+
+    <p>
+      I am a first-semester <strong>B.Tech student</strong> in
+      <em>Artificial Intelligence and Machine Learning</em> at
+      <u>Rungta International Skills University</u>. I build practical software
+      solutions with Python and web technologies (HTML, CSS, JavaScript and the
+      DOM), with an entrepreneurial mindset.
+    </p>
+
+    <h2>Educational Qualifications</h2>
+    <ol>
+      <li><strong>B.Tech in AI &amp; ML</strong> - Rungta International Skills University, Bhilai (2026 – 2030)</li>
+      <li><strong>Senior Secondary</strong> - Jogpal Public School, Pathalgaon</li>
+      <li><strong>Secondary</strong> - Jogpal Public School, Pathalgaon</li>
+    </ol>
+
+    <h2>Leadership</h2>
+    <p class="leadership">Head Boy, Discipline Incharge and Scout Captain</p>
+
+    <p class="motto"><strong>Motto:</strong> <u>Earn your standard</u></p>
+  </main>
+
+  <script>
+    // Smooth fade-in animation when the page loads
+    window.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("profileCard").classList.add("visible");
+    });
+  </script>
+</body>
+</html>

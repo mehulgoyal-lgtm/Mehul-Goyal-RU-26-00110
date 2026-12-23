@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechFest 2027 - Event Registration</title>
+  
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+  <!-- Practical 2: Online Event Registration Page -->
+  <main class="card">
+    <div class="header">
+      <h1>TechFest 2027</h1>
+      <p>A sample college event with coding, design and idea-pitching contests. Choose an event to see details and register.</p>
+    </div>
+
+    <!-- All Events List View (shown when clicking "← All events") -->
+    <section id="allEventsView">
+      <div class="event-list">
+        <div class="event-option" data-event="Coding Challenge">
+          <h3>💻 Coding Challenge</h3>
+          <p>Solve programming problems against the clock. Beginners are welcome.</p>
+        </div>
+        <div class="event-option" data-event="UI/UX Design">
+          <h3>🎨 UI/UX Design</h3>
+          <p>Create clean, user-friendly interfaces and interactive prototypes.</p>
+        </div>
+        <div class="event-option" data-event="Idea Pitching">
+          <h3>💡 Idea Pitching</h3>
+          <p>Pitch your innovative tech startup idea in 5 minutes to the judges.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Registration Form View -->
+    <section id="registerView">
+      <button type="button" class="back-link" id="backToEvents">← All events</button>
+
+      <h2 class="event-title" id="eventHeading">💻 Coding Challenge</h2>
+      <p class="event-desc" id="eventDesc">
+        Solve programming problems against the clock. It tests your logic, problem-solving and ability to write clean, working code. Beginners are welcome.
+      </p>
+
+      <div class="countdown-box">
+        <p class="countdown-label" id="countdownLabel">Coding Challenge: Registration is open. Time left to register</p>
+        <div class="timer-grid">
+          <div class="time-block">
+            <span class="num" id="days">18</span>
+            <span class="unit">Days</span>
+          </div>
+          <div class="time-block">
+            <span class="num" id="hours">21</span>
+            <span class="unit">Hours</span>
+          </div>
+          <div class="time-block">
+            <span class="num" id="mins">09</span>
+            <span class="unit">Mins</span>
+          </div>
+          <div class="time-block">
+            <span class="num" id="secs">06</span>
+            <span class="unit">Secs</span>
+          </div>
+        </div>
+      </div>
+
+      <form id="registrationForm">
+        <div class="form-group">
+          <label for="name">Participant Name</label>
+          <input type="text" id="name" name="name" placeholder="Your full name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" name="phone" pattern="[0-9]{10}" placeholder="10-digit number" required>
+        </div>
+
+        <div class="form-group">
+          <label for="dob">Date of Birth</label>
+          <input type="date" id="dob" name="dob" required>
+        </div>
+
+        <div class="form-group">
+          <label for="category">Event Category</label>
+          <select id="category" name="category" required>
+            <option value="Coding Challenge">Coding Challenge</option>
+            <option value="UI/UX Design">UI/UX Design</option>
+            <option value="Idea Pitching">Idea Pitching</option>
+          </select>
+        </div>
+
+        <div class="checkbox-group">
+          <input type="checkbox" id="terms" name="terms" required>
+          <label for="terms">I accept the event terms and conditions</label>
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" class="btn btn-submit">Submit</button>
+          <button type="reset" class="btn btn-reset">Reset</button>
+        </div>
+      </form>
+
+      <p id="statusMessage"></p>
+    </section>
+  </main>
+
+  <script>
+    const eventsData = {
+      "Coding Challenge": {
+        icon: "💻",
+        desc: "Solve programming problems against the clock. It tests your logic, problem-solving and ability to write clean, working code. Beginners are welcome.",
+        offsetMs: ((18 * 24 + 21) * 60 + 9) * 60 * 1000 + 6000
+      },
+      "UI/UX Design": {
+        icon: "🎨",
+        desc: "Create clean, user-friendly interfaces and interactive prototypes based on a real-world prompt. Show off your layout, color, and typography skills.",
+        offsetMs: ((14 * 24 + 10) * 60 + 30) * 60 * 1000
+      },
+      "Idea Pitching": {
+        icon: "💡",
+        desc: "Pitch your innovative tech startup idea in 5 minutes to a panel of judges. Great for builders, thinkers, and aspiring entrepreneurs.",
+        offsetMs: ((21 * 24 + 8) * 60 + 15) * 60 * 1000
+      }
+    };
+
+    const allEventsView = document.getElementById("allEventsView");
+    const registerView = document.getElementById("registerView");
+    const backToEventsBtn = document.getElementById("backToEvents");
+    const categorySelect = document.getElementById("category");
+    const eventHeading = document.getElementById("eventHeading");
+    const eventDesc = document.getElementById("eventDesc");
+    const countdownLabel = document.getElementById("countdownLabel");
+    const form = document.getElementById("registrationForm");
+    const statusMessage = document.getElementById("statusMessage");
+
+    const daysEl = document.getElementById("days");
+    const hoursEl = document.getElementById("hours");
+    const minsEl = document.getElementById("mins");
+    const secsEl = document.getElementById("secs");
+
+    const startTime = Date.now();
+    let targetTime = startTime + eventsData["Coding Challenge"].offsetMs;
+
+    function pad(num) {
+      return String(num).padStart(2, "0");
+    }
+
+    function updateCountdown() {
+      const diff = Math.max(0, targetTime - Date.now());
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      daysEl.textContent = pad(days);
+      hoursEl.textContent = pad(hours);
+      minsEl.textContent = pad(mins);
+      secsEl.textContent = pad(secs);
+    }
+
+    function selectEvent(eventName) {
+      const info = eventsData[eventName];
+      if (!info) return;
+
+      categorySelect.value = eventName;
+      eventHeading.textContent = `${info.icon} ${eventName}`;
+      eventDesc.textContent = info.desc;
+      countdownLabel.textContent = `${eventName}: Registration is open. Time left to register`;
+      targetTime = startTime + info.offsetMs;
+      updateCountdown();
+
+      allEventsView.style.display = "none";
+      registerView.style.display = "block";
+    }
+
+    backToEventsBtn.addEventListener("click", () => {
+      registerView.style.display = "none";
+      allEventsView.style.display = "block";
+    });
+
+    document.querySelectorAll(".event-option").forEach((card) => {
+      card.addEventListener("click", () => {
+        selectEvent(card.dataset.event);
+      });
+    });
+
+    categorySelect.addEventListener("change", () => {
+      selectEvent(categorySelect.value);
+    });
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const chosenEvent = categorySelect.value;
+      statusMessage.textContent = `Registration successful! Thank you, ${name}, for registering in ${chosenEvent}.`;
+      form.reset();
+      selectEvent(chosenEvent);
+    });
+
+    form.addEventListener("reset", () => {
+      statusMessage.textContent = "";
+    });
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mehul Goyal - Student Information Card</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px 16px;
+      font-family: "Inter", "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(135deg, #b9e5eb 0%, #e5f3f7 50%, #f3eaf7 100%);
+      color: #24243e;
+    }
+
+    .student-card {
+      width: 100%;
+      max-width: 680px;
+      background-color: #fbfdfe;
+      border: 1px solid #e6edf2; /* Box Model: border */
+      border-radius: 22px;
+      padding: 32px 40px;        /* Box Model: padding */
+      margin: 16px;              /* Box Model: margin */
+      display: flex;
+      align-items: center;
+      gap: 38px;
+      box-shadow: 0 20px 50px rgba(30, 41, 59, 0.08);
+      opacity: 0;
+      transform: translateY(14px);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.6s ease;
+    }
+
+    .student-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .student-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 26px 56px rgba(22, 101, 112, 0.16);
+    }
+
+    .photo-wrap {
+      flex-shrink: 0;
+    }
+
+    .student-photo {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: top center;
+      border: 4px solid #ffffff;
+      box-shadow: 0 4px 14px rgba(30, 41, 59, 0.12);
+      background-color: #f1f5f9;
+      display: block;
+    }
+
+    .student-info {
+      flex: 1;
+    }
+
+    .student-info h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: #22223b;
+      margin-bottom: 10px;
+      letter-spacing: -0.02em;
+    }
+
+    .course-badge {
+      display: inline-block;
+      background-color: #fbe5d6;
+      color: #2d2d44;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      row-gap: 8px;
+      column-gap: 12px;
+      font-size: 0.9rem;
+    }
+
+    .label {
+      font-weight: 700;
+      color: #166570;
+    }
+
+    .value {
+      color: #334155;
+    }
+
+    /* Media Query for Mobile Screens */
+    @media (max-width: 640px) {
+      .student-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 30px 24px;
+        gap: 22px;
+      }
+
+      .details-grid {
+        text-align: left;
+        margin: 0 auto;
+        max-width: 300px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Practical 3: Responsive Student Information Card -->
+  <main class="student-card" id="studentCard">
+    <div class="photo-wrap">
+      <img src="c:\Users\mehul\OneDrive\Pictures\WhatsApp Image 2026-12-23 at 12.29.08.jpeg" alt="Mehul Goyal" class="student-photo">
+    </div>
+
+    <div class="student-info">
+      <h1>Mehul Goyal</h1>
+      <div class="course-badge">B.Tech - Artificial Intelligence &amp; Machine Learning</div>
+
+      <div class="details-grid">
+        <span class="label">University</span>
+        <span class="value">Rungta International Skills University, Bhilai</span>
+
+        <span class="label">Semester</span>
+        <span class="value">1st</span>
+
+        <span class="label">Batch</span>
+        <span class="value">2026 – 2030</span>
+
+        <span class="label">ERP No</span>
+        <span class="value">00110</span>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"> </script>
+</body>
+</html>
